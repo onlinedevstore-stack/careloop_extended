@@ -15,8 +15,8 @@ except ImportError:
 
 # Use MySQL with pymysql
 # Password contains an @ symbol, so it must be URL encoded as %40
-DEFAULT_DATABASE_URL = "mysql+pymysql://root:Prasant2457%40@localhost/careloop"
-SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", DEFAULT_DATABASE_URL)
+DEFAULT_DATABASE_URL = "sqlite:///./careloop.db"
+SQLALCHEMY_DATABASE_URL = DEFAULT_DATABASE_URL
 
 if SQLALCHEMY_DATABASE_URL.startswith("sqlite:///./"):
     relative_db_path = SQLALCHEMY_DATABASE_URL.removeprefix("sqlite:///./")
